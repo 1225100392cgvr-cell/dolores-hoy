@@ -1,0 +1,5 @@
+1|test/cliente_seguro_test.dart|lib/datos/cliente_seguro.dart
+2|test/servicios_test.dart|lib/datos/servicios.dart
+3|test/seguridad_test.dart|lib/datos/config_claves.dart
+4|test/tablero_viewmodel_test.dart|lib/presentacion/tablero_viewmodel.dart
+5|*|
