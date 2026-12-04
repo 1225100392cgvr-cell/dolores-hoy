@@ -51,10 +51,16 @@ class ClienteSeguro {
   /// Versión de la URL segura para escribir en logs: oculta claves.
   static String redactar(Uri uri) {
     const secretos = {'api_key', 'apikey', 'key', 'token', 'access_token'};
-    final params = uri.queryParameters.map(
-      (k, v) => MapEntry(k, secretos.contains(k.toLowerCase()) ? '***' : v),
-    );
-    return uri.replace(queryParameters: params.isEmpty ? null : params).toString();
+    if (uri.queryParameters.isEmpty) return uri.toString();
+    // Se arma a mano: Uri.replace codificaria '***' como %2A%2A%2A.
+    final partes = uri.queryParameters.entries.map((e) {
+      final valor = secretos.contains(e.key.toLowerCase())
+          ? '***'
+          : Uri.encodeQueryComponent(e.value);
+      return '${Uri.encodeQueryComponent(e.key)}=$valor';
+    }).join('&');
+    final base = '${uri.scheme}://${uri.authority}${uri.path}';
+    return '$base?$partes';
   }
 }
 
