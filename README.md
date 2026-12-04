@@ -113,6 +113,21 @@ Las 5 tarjetas cargan; si una API falla las otras cuatro siguen; sin internet to
 La prueba de integración usa un servidor falso con el formato documentado de cada API (capturas repetibles y sin gastar el cupo de la NASA); la captura de la ventana del emulador es la app real consultando las APIs por internet.
 
 <!-- APP_INICIO -->
+Capturas tomadas en el emulador de Android con `flutter drive` (prueba de integraci&oacute;n `integration_test/capturas_test.dart`, que recorre la app y toma una foto de cada pantalla).
+
+**La app abierta en el emulador**
+
+<img src="capturas/app/00_emulador.png" width="380">
+
+| | | |
+|:-:|:-:|:-:|
+| <img src="capturas/app/01_tablero_5_apis.png" width="230"><br>Tablero 5 apis | <img src="capturas/app/02_wikipedia_y_nasa.png" width="230"><br>Wikipedia y nasa | <img src="capturas/app/03_tema_invalido.png" width="230"><br>Tema invalido |
+| <img src="capturas/app/04_nasa_caida_las_demas_bien.png" width="230"><br>Nasa caida las demas bien | <img src="capturas/app/05_sin_internet.png" width="230"><br>Sin internet |   |
+
+**La prueba de integraci&oacute;n ejecutada desde el cmd**
+
+![Prueba de integraci&oacute;n en el cmd](capturas/app/prueba_integracion_cmd.png)
+
 <!-- APP_FIN -->
 
 ---
